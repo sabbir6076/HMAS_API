@@ -1,0 +1,253 @@
+{
+  "info": {
+    "name": "HMAS API",
+    "description": "Hospital Appointment Management System API collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register Patient",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"phone_number\": \"01700000000\",\n  \"address\": \"Dhaka\",\n  \"password\": \"StrongPass123\",\n  \"password_confirm\": \"StrongPass123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/register/",
+              "host": ["http://localhost:8000"],
+              "path": ["api", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"StrongPass123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/login/",
+              "host": ["http://localhost:8000"],
+              "path": ["api", "login"]
+            }
+          }
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh\": \"YOUR_REFRESH_TOKEN\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/token/refresh/",
+              "host": ["http://localhost:8000"],
+              "path": ["api", "token", "refresh"]
+            }
+          }
+        },
+        {
+          "name": "Forgot Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"john@example.com\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/forgot-password/",
+              "host": ["http://localhost:8000"],
+              "path": ["api", "forgot-password"]
+            }
+          }
+        },
+        {
+          "name": "Reset Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"john@example.com\",\n  \"token\": \"YOUR_RESET_TOKEN\",\n  \"password\": \"NewStrongPass123\",\n  \"password_confirm\": \"NewStrongPass123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/reset-password/",
+              "host": ["http://localhost:8000"],
+              "path": ["api", "reset-password"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Profile",
+      "item": [
+        {
+          "name": "View Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {"key": "Authorization", "value": "Bearer YOUR_ACCESS_TOKEN"}
+            ],
+            "url": {
+              "raw": "http://localhost:8000/api/profile/",
+              "host": ["http://localhost:8000"],
+              "path": ["api", "profile"]
+            }
+          }
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Authorization", "value": "Bearer YOUR_ACCESS_TOKEN"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"phone_number\": \"01700000000\",\n  \"address\": \"Dhaka, Bangladesh\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/profile/",
+              "host": ["http://localhost:8000"],
+              "path": ["api", "profile"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Doctors",
+      "item": [
+        {
+          "name": "List Doctors",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8000/api/doctors/",
+              "host": ["http://localhost:8000"],
+              "path": ["api", "doctors"]
+            }
+          }
+        },
+        {
+          "name": "Create Doctor",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Authorization", "value": "Bearer YOUR_ACCESS_TOKEN"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Dr. Rahman\",\n  \"department\": \"Cardiology\",\n  \"specialization\": \"Heart Specialist\",\n  \"visiting_fee\": 1000\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/doctors/",
+              "host": ["http://localhost:8000"],
+              "path": ["api", "doctors"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Appointments",
+      "item": [
+        {
+          "name": "List Appointments",
+          "request": {
+            "method": "GET",
+            "header": [
+              {"key": "Authorization", "value": "Bearer YOUR_ACCESS_TOKEN"}
+            ],
+            "url": {
+              "raw": "http://localhost:8000/api/appointments/",
+              "host": ["http://localhost:8000"],
+              "path": ["api", "appointments"]
+            }
+          }
+        },
+        {
+          "name": "Book Appointment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Authorization", "value": "Bearer YOUR_ACCESS_TOKEN"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"doctor\": 1,\n  \"appointment_date\": \"2026-08-01\",\n  \"appointment_time\": \"10:00:00\",\n  \"status\": \"Pending\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/appointments/",
+              "host": ["http://localhost:8000"],
+              "path": ["api", "appointments"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bills",
+      "item": [
+        {
+          "name": "List Bills",
+          "request": {
+            "method": "GET",
+            "header": [
+              {"key": "Authorization", "value": "Bearer YOUR_ACCESS_TOKEN"}
+            ],
+            "url": {
+              "raw": "http://localhost:8000/api/bills/",
+              "host": ["http://localhost:8000"],
+              "path": ["api", "bills"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Dashboard Summary",
+          "request": {
+            "method": "GET",
+            "header": [
+              {"key": "Authorization", "value": "Bearer YOUR_ACCESS_TOKEN"}
+            ],
+            "url": {
+              "raw": "http://localhost:8000/api/dashboard/",
+              "host": ["http://localhost:8000"],
+              "path": ["api", "dashboard"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
